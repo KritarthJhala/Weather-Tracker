@@ -11,6 +11,19 @@ function log(msg){
     consoleLog.innerHTML+=`<p>${msg}</p>`
 }
 
+function displayHistory(){
+    historyDiv.innerHTML=""
+    visitedCities.forEach(city=>{
+        const span=document.createElement("span")
+        span.innerText=city
+        span.addEventListener("click",()=>{
+            cityInput.value=city
+            form.dispatchEvent(new Event("submit"))
+        })
+        historyDiv.appendChild(span)
+    })
+}
+
 displayHistory()
 form.addEventListener("submit",async(e)=>{
     e.preventDefault()
@@ -44,16 +57,3 @@ form.addEventListener("submit",async(e)=>{
         container.innerHTML=`<p style="color:red">Network Error</p>`
     }
 })
-
-function displayHistory(){
-    historyDiv.innerHTML=""
-    visitedCities.forEach(city=>{
-        const span=document.createElement("span")
-        span.innerText=city
-        span.addEventListener("click",()=>{
-            cityInput.value=city
-            form.dispatchEvent(new Event("submit"))
-        })
-        historyDiv.appendChild(span)
-    })
-}
